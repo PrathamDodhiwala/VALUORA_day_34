@@ -1,0 +1,37 @@
+id,test,inputs,formula,expected,tolerance,actual_app,status
+V01,PV,"FV=110,r=.10,n=1",110/1.1,100,0.000001,,Pending
+V02,FV,"PV=100,r=.10,n=2",100*1.1^2,121,0.000001,,Pending
+V03,FCFF,"EBIT 100,T .25,DA 20,capex 30,delta OWC 10",75+20-30-10,55,0.000001,,Pending
+V04,FCFE,"NI 60,DA 20,capex 30,delta 10,net borrowing -5",60+20-30-10-5,35,0.000001,,Pending
+V05,CAPM,"Rf .07,beta 1.2,ERP .06",.07+1.2*.06,0.142,0.000001,,Pending
+V06,After-tax debt,"Kd .10,T .25",.10*.75,0.075,0.000001,,Pending
+V07,WACC,"Ke .15,Kd after .075,D .4",.15*.6+.075*.4,0.12,0.000001,,Pending
+V08,Perpetual TV,"FCFF5=100,g=.04,w=.12",104/.08,1300,0.000001,,Pending
+V09,Exit TV,"EBITDA 200,multiple 7",200*7,1400,0.000001,,Pending
+V10,EV,"PV explicit 400,PV TV 800",400+800,1200,0.000001,,Pending
+V11,Equity,"EV 1200,debt 300,cash 50",1200-300+50,950,0.000001,,Pending
+V12,Per share,"equity 950L,shares 1m",950*.1,95,0.000001,,Pending
+V13,Negative interim FCFF,"EBIT 10,T .25,DA 5,capex 50,delta 10",7.5+5-50-10,-47.5,0.000001,,Pending
+V14,Zero debt,"EV 1200,cash 50",1200+50,1250,0.000001,,Pending
+V15,Negative net debt,"EV 1200,debt 20,cash 50",1200-20+50,1230,0.000001,,Pending
+V16,Invalid WACC,w=-.01,reject nonpositive WACC,Reject,0.000001,,Pending
+V17,Equal growth,"w=.04,g=.04",reject w<=g,Reject,0.000001,,Pending
+V18,Growth above WACC,"w=.04,g=.05",reject w<=g,Reject,0.000001,,Pending
+V19,Negative EBITDA,"EV 100, EBITDA -10",exclude denominator <=0,N/M,0.000001,,Pending
+V20,Negative earnings,"equity 100,NI -10",exclude denominator <=0,N/M,0.000001,,Pending
+V21,Peer median,"EV/EBITDA 6,7,8,5.5,7.5",median,7,0.000001,,Pending
+V22,Base DCF,"scenario Base, supplied CSV",sum PV+TV,2622.366826661886,0.000001,,Pending
+V23,Bull DCF,scenario Bull,sum PV+TV,5648.781851103812,0.000001,,Pending
+V24,Bear growth,negative terminal FCFF,not meaningful,N/M,0.000001,,Pending
+V25,Sensitivity center,"WACC base,g=.04",same as base EV,2622.366826661886,0.000001,,Pending
+V26,Reverse DCF,"EV 2000,growth .06",bracket margin .05–.30,0.14131401786300565,0.000001,,Pending
+V27,Historical EBIT,"FY26 2400,1630,480,80",2400-1630-480-80,210,0.000001,,Pending
+V28,Bridge,"FY26 debt 650,cash 34",650-34,616,0.000001,,Pending
+V29,Base FY27 FCFF,reference projection,FCFF,167.3931506849314,0.000001,,Pending
+V30,Base FY27 FCFE,reference projection,FCFE,62.39315068493141,0.000001,,Pending
+V31,Base FY27 closing cash,34+FCFE,cash rollforward,96.39315068493141,0.000001,,Pending
+V32,Missing input,missing revenue,reject,Reject,0.000001,,Pending
+V33,Debt overpayment,"opening debt 10, repayment 20",reject unless explicit proceeds,Reject,0.000001,,Pending
+V34,Invalid capital weight,debt weight 1,reject zero equity weight,Reject,0.000001,,Pending
+V35,Share count zero,shares=0,no per-share valuation,N/M,0.000001,,Pending
+V36,Adjusted NAV,844+80-30-20,adjusted equity,874,0.000001,,Pending
